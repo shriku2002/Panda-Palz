@@ -31,7 +31,7 @@ const phases = [
     subtitle: "Mint & Launch",
     icon: "🎋",
     items: [
-      "Free mint for whitelist holders",
+      // "Free mint for whitelist holders",
       "Public mint opens",
       "Game goes live with ETH prizes",
       "Holder exclusive rewards",
@@ -76,7 +76,11 @@ const Roadmap = () => {
                 </div>
 
                 {/* Content Card */}
-                <div className={`ml-16 md:ml-0 md:w-5/12 ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"}`}>
+                <div
+                  className={`ml-16 md:ml-0 md:w-5/12 ${
+                    index % 2 === 0 ? "md:pr-12" : "md:pl-12"
+                  }`}
+                >
                   <div
                     className={`card-zen p-6 md:p-8 transition-all duration-300 hover:scale-[1.02] ${
                       phase.status === "active"
@@ -94,14 +98,19 @@ const Roadmap = () => {
                         <h3 className="text-xl md:text-2xl font-display font-bold text-secondary">
                           {phase.title}
                         </h3>
-                        <p className="text-sm text-muted-foreground">{phase.subtitle}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {phase.subtitle}
+                        </p>
                       </div>
                     </div>
 
                     {/* Items list */}
                     <ul className="space-y-2">
                       {phase.items.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-sm text-foreground/80">
+                        <li
+                          key={i}
+                          className="flex items-start gap-2 text-sm text-foreground/80"
+                        >
                           <span className="text-primary mt-0.5">✓</span>
                           {item}
                         </li>
@@ -112,7 +121,9 @@ const Roadmap = () => {
                     {phase.status === "active" && (
                       <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-sunset-gold/20 rounded-full">
                         <span className="w-2 h-2 bg-sunset-gold rounded-full animate-pulse" />
-                        <span className="text-xs font-semibold text-secondary">In Progress</span>
+                        <span className="text-xs font-semibold text-secondary">
+                          In Progress
+                        </span>
                       </div>
                     )}
                   </div>
