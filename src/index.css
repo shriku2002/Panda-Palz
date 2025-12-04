@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Panda Palz Sunset Bamboo Forest Theme */
+    --background: 35 60% 92%;
+    --foreground: 25 30% 15%;
+
+    --card: 35 50% 95%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 35 60% 92%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Forest Green */
+    --primary: 120 25% 35%;
+    --primary-foreground: 40 100% 95%;
+
+    /* Rich Wood Brown */
+    --secondary: 25 35% 28%;
+    --secondary-foreground: 40 100% 95%;
+
+    /* Warm Cream */
+    --muted: 35 40% 85%;
+    --muted-foreground: 25 20% 40%;
+
+    /* Sunset Orange */
+    --accent: 25 80% 60%;
+    --accent-foreground: 25 30% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 30% 75%;
+    --input: 35 30% 80%;
+    --ring: 120 25% 35%;
+
+    --radius: 1rem;
+
+    /* Custom Sunset Forest Colors */
+    --bamboo: 120 25% 35%;
+    --bamboo-light: 100 30% 50%;
+    --bamboo-dark: 130 30% 25%;
+    --forest: 120 20% 28%;
+    --cream: 40 80% 92%;
+    --cream-light: 40 100% 96%;
+    --wood: 25 35% 28%;
+    --wood-light: 25 25% 40%;
+    
+    /* Sunset Sky Colors */
+    --sunset-pink: 15 70% 80%;
+    --sunset-peach: 25 80% 75%;
+    --sunset-gold: 40 90% 70%;
+    --sunset-orange: 30 85% 65%;
+    
+    /* Game Item Colors */
+    --peach: 25 90% 70%;
+    --berry: 280 50% 55%;
+    --cherry: 350 70% 55%;
+    --lime: 90 50% 50%;
+    --orange: 30 90% 55%;
+    --melon: 120 40% 70%;
+    --golden: 45 90% 55%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 25 30% 10%;
+    --foreground: 40 80% 92%;
+
+    --card: 25 25% 14%;
+    --card-foreground: 40 80% 92%;
+
+    --popover: 25 30% 10%;
+    --popover-foreground: 40 80% 92%;
+
+    --primary: 100 30% 50%;
+    --primary-foreground: 25 30% 10%;
+
+    --secondary: 40 80% 85%;
+    --secondary-foreground: 25 30% 10%;
+
+    --muted: 25 20% 20%;
+    --muted-foreground: 40 50% 70%;
+
+    --accent: 30 70% 55%;
+    --accent-foreground: 40 100% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 20% 20%;
+    --input: 25 20% 20%;
+    --ring: 100 30% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-wooden {
+    @apply relative px-8 py-4 bg-secondary text-secondary-foreground font-display font-semibold text-lg rounded-2xl 
+           shadow-[0_6px_0_0_hsl(var(--wood-light)),0_8px_15px_-3px_rgba(0,0,0,0.3)]
+           hover:shadow-[0_4px_0_0_hsl(var(--wood-light)),0_6px_10px_-3px_rgba(0,0,0,0.3)]
+           hover:translate-y-[2px] active:translate-y-[4px] active:shadow-[0_2px_0_0_hsl(var(--wood-light))]
+           transition-all duration-150 ease-out;
+  }
+
+  .card-zen {
+    @apply bg-card/90 backdrop-blur-sm rounded-3xl border-2 border-primary/20 shadow-xl;
+  }
+
+  .text-gradient-sunset {
+    @apply bg-gradient-to-r from-sunset-orange via-sunset-gold to-sunset-peach bg-clip-text text-transparent;
+  }
+
+  .game-item {
+    @apply flex flex-col items-center justify-center p-4 rounded-2xl bg-cream-light/60 border-2 border-primary/20
+           hover:border-primary/40 hover:bg-cream-light hover:scale-105 transition-all duration-300 cursor-pointer
+           shadow-md hover:shadow-lg;
+  }
+
+  .hero-gradient {
+    @apply bg-gradient-to-b from-sunset-pink via-sunset-peach to-sunset-gold;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+
+  .animate-gradient {
+    animation: gradient-shift 15s ease infinite;
+    background-size: 400% 400%;
+  }
+
+  .animate-bounce-soft {
+    animation: bounce-soft 2s ease-in-out infinite;
+  }
+
+  .animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 4s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes bounce-soft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 10px rgba(245, 215, 110, 0.3));
+  }
+  50% {
+    filter: brightness(1.1) drop-shadow(0 0 20px rgba(245, 215, 110, 0.5));
+  }
+}
