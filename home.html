@@ -286,7 +286,7 @@
   }
 </style>
 </head>
-<body>
+<body data-page="home">
 
 <!-- ========================= REUSABLE PANDA SPRITES (SVG defs) ========================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -626,6 +626,7 @@
 
       // 201 = saved, 409 = already on the list - both are "you're in" for the visitor
       if (res.ok || res.status === 409) {
+        try { window.ppTrack && window.ppTrack('signup'); } catch(e) {}
         joinForm.style.display = 'none';
         joinThanks.style.display = 'block';
       } else {
@@ -640,6 +641,38 @@
     }
   });
 
+</script>
+
+<script>
+  // ---- lightweight first-party analytics -> Supabase events ----
+  (function(){
+    const U='https://wivbwmbsnzbmdjwdemdi.supabase.co';
+    const K='sb_publishable_wgKqWQlp7RYZTxxYhXMfmQ_56vq-zEW';
+    const PAGE=document.body.dataset.page||location.pathname;
+    let sid=localStorage.getItem('pp_sid');
+    if(!sid){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('pp_sid',sid);}
+    function track(type,label){
+      try{
+        fetch(U+'/rest/v1/events',{method:'POST',keepalive:true,
+          headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json','Prefer':'return=minimal'},
+          body:JSON.stringify({session_id:sid,event_type:type,page:PAGE,label:label?String(label).slice(0,80):null,referrer:document.referrer||null})
+        }).catch(function(){});
+      }catch(e){}
+    }
+    window.ppTrack=track;
+    track('pageview');
+    document.addEventListener('click',function(e){
+      const el=e.target.closest('a,button'); if(!el) return;
+      const label=(el.dataset.track||el.textContent||el.getAttribute('aria-label')||el.tagName||'').trim().replace(/\s+/g,' ').slice(0,80);
+      track('click',label);
+    },true);
+    const seen={};
+    window.addEventListener('scroll',function(){
+      const h=document.documentElement.scrollHeight-window.innerHeight; if(h<=0) return;
+      const sd=Math.round(window.scrollY/h*100);
+      [25,50,75,100].forEach(function(m){ if(sd>=m && !seen[m]){ seen[m]=1; track('scroll',m+'%'); }});
+    },{passive:true});
+  })();
 </script>
 </body>
 </html>

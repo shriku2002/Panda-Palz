@@ -35,6 +35,11 @@
 
   .brand{display:flex;align-items:center;gap:9px;font-family:'Fredoka';font-weight:700;font-size:1.25rem;margin-bottom:26px;}
   .brand img{width:36px;height:36px;}
+  .topbar{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;}
+  .topbar .brand{margin-bottom:0;}
+  .top-link{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.92rem;color:var(--bamboo-dark);
+    text-decoration:none;border:2px solid var(--bamboo);padding:8px 16px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s;}
+  .top-link:hover{background:var(--bamboo);color:#fff;}
 
   .card{
     width:100%; max-width:560px; background:var(--cream-2); border-radius:30px;
@@ -90,6 +95,12 @@
     font-size:.92rem;color:var(--ink-soft);font-weight:700;
   }
   .bonus b{color:var(--ink);}
+  .see-site{
+    display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:13px 26px;border-radius:14px;
+    border:2px solid var(--bamboo);color:var(--bamboo-dark);background:#fff;font-family:'Fredoka',sans-serif;
+    font-weight:600;font-size:1.02rem;text-decoration:none;transition:transform .16s,background .16s,color .16s;
+  }
+  .see-site:hover{background:var(--bamboo);color:#fff;transform:translateY(-2px);}
 
   /* success state */
   .delivery{display:none;}
@@ -117,9 +128,12 @@
   .tiny{margin-top:22px;font-size:.78rem;color:var(--ink-soft);opacity:.8;}
 </style>
 </head>
-<body>
+<body data-page="landing">
 
-  <div class="brand"><img src="characters/processed/mascot.png" alt="" /> Panda Palz</div>
+  <div class="topbar">
+    <div class="brand"><img src="characters/processed/mascot.png" alt="" /> Panda Palz</div>
+    <a href="home.html" class="top-link" data-track="top: full website">Full website →</a>
+  </div>
 
   <main class="card">
     <!-- ===== capture state ===== -->
@@ -141,9 +155,9 @@
       </form>
       <p class="note">No spam - just panda things. Unsubscribe anytime.</p>
 
-      <div class="bonus">🎉 <b>Instant bonus:</b> register today and get a <b>free panda wallpaper pack</b> right away - a little something while you wait for merch.</div>
+      <a href="home.html" class="see-site">🐼 Explore the full website →</a>
 
-      <p class="footer-cta">Just browsing? <a href="home.html">Explore the full website →</a></p>
+      <div class="bonus">🎉 <b>Instant bonus:</b> register today and get a <b>free panda wallpaper pack</b> right away - a little something while you wait for merch.</div>
     </div>
 
     <!-- ===== success / delivery state ===== -->
@@ -201,6 +215,7 @@
       });
 
       if (res.ok || res.status === 409) {        // saved, or already on the list
+        try { window.ppTrack && window.ppTrack('signup'); } catch(e) {}
         document.getElementById('capture').style.display = 'none';
         document.getElementById('delivery').classList.add('show');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -215,6 +230,38 @@
       alert('Network hiccup - please try again. 🐼');
     }
   });
+</script>
+
+<script>
+  // ---- lightweight first-party analytics -> Supabase events ----
+  (function(){
+    const U='https://wivbwmbsnzbmdjwdemdi.supabase.co';
+    const K='sb_publishable_wgKqWQlp7RYZTxxYhXMfmQ_56vq-zEW';
+    const PAGE=document.body.dataset.page||location.pathname;
+    let sid=localStorage.getItem('pp_sid');
+    if(!sid){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('pp_sid',sid);}
+    function track(type,label){
+      try{
+        fetch(U+'/rest/v1/events',{method:'POST',keepalive:true,
+          headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json','Prefer':'return=minimal'},
+          body:JSON.stringify({session_id:sid,event_type:type,page:PAGE,label:label?String(label).slice(0,80):null,referrer:document.referrer||null})
+        }).catch(function(){});
+      }catch(e){}
+    }
+    window.ppTrack=track;
+    track('pageview');
+    document.addEventListener('click',function(e){
+      const el=e.target.closest('a,button'); if(!el) return;
+      const label=(el.dataset.track||el.textContent||el.getAttribute('aria-label')||el.tagName||'').trim().replace(/\s+/g,' ').slice(0,80);
+      track('click',label);
+    },true);
+    const seen={};
+    window.addEventListener('scroll',function(){
+      const h=document.documentElement.scrollHeight-window.innerHeight; if(h<=0) return;
+      const sd=Math.round(window.scrollY/h*100);
+      [25,50,75,100].forEach(function(m){ if(sd>=m && !seen[m]){ seen[m]=1; track('scroll',m+'%'); }});
+    },{passive:true});
+  })();
 </script>
 </body>
 </html>
