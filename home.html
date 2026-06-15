@@ -537,7 +537,8 @@
       <h2>Join the Palz 🐼</h2>
       <p>Get new reels, free wallpapers, sticker drops and early plushie access - straight to your inbox. No spam, just panda things.</p>
       <form class="join-form" id="joinForm">
-        <input type="email" id="joinEmail" placeholder="you@email.com" required aria-label="Email address" />
+        <input type="text" id="joinName" placeholder="Your name" required aria-label="Your name" autocomplete="name" />
+        <input type="email" id="joinEmail" placeholder="you@email.com" required aria-label="Email address" autocomplete="email" />
         <button type="submit" class="btn" style="background:var(--sun);color:var(--ink);">Join free</button>
       </form>
       <div class="join-thanks" id="joinThanks">🎉 You're in! Welcome to the crew.</div>
@@ -607,7 +608,8 @@
     const input = document.getElementById('joinEmail');
     const btn   = joinForm.querySelector('button[type="submit"]');
     const email = input.value.trim();
-    if (!email) return;
+    const name  = document.getElementById('joinName').value.trim();
+    if (!email || !name) return;
 
     const orig = btn.textContent;
     btn.disabled = true; btn.textContent = 'Joining…';
@@ -621,7 +623,7 @@
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal'
         },
-        body: JSON.stringify({ email, source: 'website' })
+        body: JSON.stringify({ name, email, source: 'website' })
       });
 
       // 201 = saved, 409 = already on the list - both are "you're in" for the visitor

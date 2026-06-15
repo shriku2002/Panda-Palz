@@ -77,11 +77,11 @@
 
   /* form */
   form{display:flex;flex-direction:column;gap:11px;max-width:380px;margin:0 auto;}
-  input[type=email]{
+  input[type=email],input[type=text]{
     border:2px solid #E7E2D6;border-radius:14px;padding:15px 18px;font-family:'Nunito';
-    font-size:1.02rem;font-weight:700;color:var(--ink);transition:border .15s;
+    font-size:1.02rem;font-weight:700;color:var(--ink);transition:border .15s;width:100%;
   }
-  input[type=email]:focus{outline:none;border-color:var(--bamboo);}
+  input[type=email]:focus,input[type=text]:focus{outline:none;border-color:var(--bamboo);}
   .btn{
     border:none;border-radius:14px;padding:16px 22px;cursor:pointer;
     font-family:'Fredoka';font-weight:600;font-size:1.1rem;background:var(--melon);color:#fff;
@@ -150,7 +150,8 @@
       <p class="crew-cap">stickers · tees · plushies - the crew is coming to merch</p>
 
       <form id="joinForm">
-        <input type="email" id="joinEmail" placeholder="you@email.com" required aria-label="Email address" />
+        <input type="text" id="joinName" placeholder="Your name" required aria-label="Your name" autocomplete="name" />
+        <input type="email" id="joinEmail" placeholder="you@email.com" required aria-label="Email address" autocomplete="email" />
         <button type="submit" class="btn">🎁 Claim my free merch drop</button>
       </form>
       <p class="note">No spam - just panda things. Unsubscribe anytime.</p>
@@ -197,7 +198,8 @@
     const input = document.getElementById('joinEmail');
     const btn = form.querySelector('button[type="submit"]');
     const email = input.value.trim();
-    if (!email) return;
+    const name = document.getElementById('joinName').value.trim();
+    if (!email || !name) return;
 
     const orig = btn.textContent;
     btn.disabled = true; btn.textContent = 'Sending… 🐼';
@@ -211,7 +213,7 @@
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal'
         },
-        body: JSON.stringify({ email, source: 'merch-waitlist' })
+        body: JSON.stringify({ name, email, source: 'merch-waitlist' })
       });
 
       if (res.ok || res.status === 409) {        // saved, or already on the list
