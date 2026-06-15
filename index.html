@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Panda Palz - Free panda wallpapers 🐼</title>
-<meta name="description" content="Get 5 free Panda Palz phone wallpapers, instantly. Drop your email and join the crew - because friends matter." />
-<meta property="og:title" content="Free Panda Palz wallpapers 🐼" />
-<meta property="og:description" content="5 cute panda wallpapers for your phone - free, instant." />
+<title>Panda Palz - Free merch drop 🐼</title>
+<meta name="description" content="The Panda Palz merch line is launching soon. Register now to claim a free item from the first drop - plus early access before anyone else." />
+<meta property="og:title" content="Free Panda Palz merch drop 🐼" />
+<meta property="og:description" content="Merch line launching soon - register to claim your free merch drop." />
 <meta property="og:image" content="freebies/wallpapers/pandapalz-mascot.jpg" />
 <link rel="icon" href="characters/processed/mascot.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,6 +62,14 @@
   .previews .ph:nth-child(3){--r:7deg;margin-top:14px;}
   .previews .ph:nth-child(2){transform:scale(1.12);z-index:2;}
 
+  /* crew chips (merch teaser) */
+  .crew{display:flex;justify-content:center;gap:14px;margin:8px auto 10px;}
+  .crew .c{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:var(--shadow-sm);}
+  .crew .c img{width:80%;height:80%;object-fit:contain;}
+  .crew .c2{transform:scale(1.12);z-index:2;}
+  .crew .c1{background:#FFD7DD;} .crew .c2{background:var(--bamboo-soft);} .crew .c3{background:#EFE6FB;}
+  .crew-cap{font-size:.82rem;color:var(--ink-soft);font-weight:700;margin:0 auto 24px;}
+
   /* form */
   form{display:flex;flex-direction:column;gap:11px;max-width:380px;margin:0 auto;}
   input[type=email]{
@@ -116,34 +124,35 @@
   <main class="card">
     <!-- ===== capture state ===== -->
     <div id="capture">
-      <span class="pill">🎁 Free gift for new Palz</span>
-      <h1>Get 5 free <span class="hl">panda wallpapers</span> for your phone</h1>
-      <p class="sub">Cute pandas on your lock screen, instantly. Drop your email and they're yours - free.</p>
+      <span class="pill">🐼 Merch drop · coming soon</span>
+      <h1>Claim a <span class="hl">free merch drop</span> from our first launch</h1>
+      <p class="sub">The Panda Palz merch line is launching soon. Register now and you'll get a free item from the very first drop - plus early access before anyone else.</p>
 
-      <div class="previews">
-        <div class="ph"><img src="freebies/wallpapers/pandapalz-riot.jpg" alt="" loading="lazy" /></div>
-        <div class="ph"><img src="freebies/wallpapers/pandapalz-mascot.jpg" alt="" loading="lazy" /></div>
-        <div class="ph"><img src="freebies/wallpapers/pandapalz-pip.jpg" alt="" loading="lazy" /></div>
+      <div class="crew">
+        <div class="c c1"><img src="characters/processed/riot.png" alt="" loading="lazy" /></div>
+        <div class="c c2"><img src="characters/processed/mascot.png" alt="" loading="lazy" /></div>
+        <div class="c c3"><img src="characters/processed/pip.png" alt="" loading="lazy" /></div>
       </div>
+      <p class="crew-cap">stickers · tees · plushies - the crew is coming to merch</p>
 
       <form id="joinForm">
         <input type="email" id="joinEmail" placeholder="you@email.com" required aria-label="Email address" />
-        <button type="submit" class="btn">🐼 Send me the wallpapers</button>
+        <button type="submit" class="btn">🎁 Claim my free merch drop</button>
       </form>
       <p class="note">No spam - just panda things. Unsubscribe anytime.</p>
 
-      <div class="bonus">🍉 <b>Bonus:</b> you'll be first to play <b>Panda Drop</b>, our free game - and first in line for <b>Panda Palz merch</b> when it drops.</div>
+      <div class="bonus">🎉 <b>Instant bonus:</b> register today and get a <b>free panda wallpaper pack</b> right away - a little something while you wait for merch.</div>
 
       <p class="footer-cta">Just browsing? <a href="home.html">Explore the full website →</a></p>
     </div>
 
     <!-- ===== success / delivery state ===== -->
     <div id="delivery" class="delivery">
-      <span class="pill">🎉 You're in the crew</span>
-      <h1>Here are your <span class="hl">wallpapers!</span></h1>
-      <p class="sub">Tap “Download all”, or grab your favourites one by one.</p>
+      <span class="pill">🎉 You're on the list</span>
+      <h1>You're in for the <span class="hl">free merch drop!</span></h1>
+      <p class="sub">We'll email you the moment the merch launches - your free item is reserved. 🐼 While you wait, here's a free wallpaper pack on us:</p>
 
-      <a class="dl-all" href="freebies/wallpapers/pandapalz-wallpapers.zip" download>⬇️ Download all 5</a>
+      <a class="dl-all" href="freebies/wallpapers/pandapalz-wallpapers.zip" download>⬇️ Download free wallpapers</a>
 
       <div class="dl-grid">
         <a href="freebies/wallpapers/pandapalz-mascot.jpg" download><img src="freebies/wallpapers/pandapalz-mascot.jpg" alt="" loading="lazy" /></a>
@@ -188,7 +197,7 @@
           'Content-Type': 'application/json',
           'Prefer': 'return=minimal'
         },
-        body: JSON.stringify({ email, source: 'wallpaper-lead' })
+        body: JSON.stringify({ email, source: 'merch-waitlist' })
       });
 
       if (res.ok || res.status === 409) {        // saved, or already on the list
