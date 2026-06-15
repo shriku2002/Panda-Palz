@@ -1,0 +1,15 @@
+# Never commit secrets (defensive — admin creds live outside this folder anyway)
+config.json
+*.secret
+.env
+.env.*
+*secret*
+*token*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# generated export
+signups.csv
