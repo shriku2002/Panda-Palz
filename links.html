@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Panda Palz - Links 🐼</title>
+<meta name="description" content="Panda Palz - register for the merch drop, visit our website, and follow us. Because friends matter." />
+<meta property="og:title" content="Panda Palz 🐼" />
+<meta property="og:description" content="Register for the merch drop + all our links." />
+<meta property="og:image" content="characters/processed/mascot.png" />
+<link rel="icon" href="characters/processed/mascot.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bamboo:#4FB477; --bamboo-dark:#2E7D4F; --bamboo-soft:#DDF1E4;
+    --cream:#F6F0E5; --card:#FFFFFF; --ink:#2B2724; --ink-soft:#7A7066;
+    --melon:#FF6B81; --melon-deep:#E8506A; --orange:#E8912D;
+    --line:#ECE5D8; --shadow:0 10px 26px -14px rgba(70,50,25,.30);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.5;
+    background:radial-gradient(120% 70% at 50% 0%, #FBF6EC 0%, var(--cream) 55%, #EDE5D6 100%);
+    min-height:100vh;min-height:100dvh;
+    padding:max(28px,env(safe-area-inset-top)) 18px calc(36px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent;
+  }
+  .wrap{width:100%;max-width:460px;}
+  h1,.disp{font-family:'Fredoka',sans-serif;font-weight:600;}
+  img{display:block;max-width:100%;}
+
+  /* header */
+  .head{text-align:center;margin-bottom:22px;}
+  .avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;background:#fff;
+    border:4px solid #fff;box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center;}
+  .avatar img{width:82%;height:82%;object-fit:contain;}
+  .name{font-family:'Fredoka';font-weight:700;font-size:1.55rem;display:flex;align-items:center;justify-content:center;gap:7px;}
+  .verify{width:20px;height:20px;flex:none;}
+  .tagline{color:var(--ink-soft);font-weight:700;font-size:.98rem;margin-top:2px;}
+
+  /* link buttons */
+  .links{display:flex;flex-direction:column;gap:13px;}
+  .link{
+    display:flex;align-items:center;gap:14px;width:100%;background:var(--card);
+    border:1.5px solid var(--line);border-radius:16px;padding:15px 18px;text-decoration:none;color:var(--ink);
+    box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease;position:relative;
+  }
+  .link:hover{transform:translateY(-3px);box-shadow:0 16px 30px -16px rgba(70,50,25,.4);}
+  .link:active{transform:translateY(-1px);}
+  .link .ic{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:1.25rem;}
+  .link .txt{flex:1;min-width:0;}
+  .link .t{font-family:'Fredoka';font-weight:600;font-size:1.06rem;line-height:1.15;}
+  .link .s{font-size:.82rem;color:var(--ink-soft);font-weight:700;margin-top:1px;}
+  .link .arw{color:var(--ink-soft);font-weight:800;flex:none;opacity:.5;}
+
+  /* featured merch button */
+  .featured{
+    background:linear-gradient(135deg,var(--melon) 0%,var(--melon-deep) 100%);color:#fff;
+    border:none;box-shadow:0 16px 30px -12px rgba(255,107,129,.75);padding:18px;
+  }
+  .featured .t,.featured .s{color:#fff;}
+  .featured .s{opacity:.92;}
+  .featured .ic{background:rgba(255,255,255,.22);}
+  .featured .arw{color:#fff;opacity:.85;}
+  .featured .badge{position:absolute;top:-9px;right:14px;background:var(--orange);color:#fff;
+    font-family:'Fredoka';font-weight:600;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;box-shadow:0 6px 12px -4px rgba(232,145,45,.7);}
+  .featured{animation:glow 2.6s ease-in-out infinite;}
+  @keyframes glow{0%,100%{box-shadow:0 16px 30px -12px rgba(255,107,129,.7);}50%{box-shadow:0 18px 40px -10px rgba(255,107,129,.95);}}
+
+  /* icon color chips */
+  .ic-web{background:var(--bamboo-soft);}
+  .ic-ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 45%,#6228d7);color:#fff;}
+  .ic-in{background:#FFE7CC;}
+  .ic-tt{background:#111;color:#fff;}
+  .ic-yt{background:#FF3B30;color:#fff;}
+
+  .divider{display:flex;align-items:center;gap:12px;color:var(--ink-soft);font-weight:800;
+    font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin:22px 2px 4px;}
+  .divider::before,.divider::after{content:"";flex:1;height:1.5px;background:var(--line);}
+
+  .foot{text-align:center;margin-top:28px;color:var(--ink-soft);font-size:.82rem;font-weight:700;}
+  @media (max-width:360px){ .link{padding:14px 15px;gap:12px;} .link .t{font-size:1rem;} .name{font-size:1.4rem;} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;} }
+</style>
+</head>
+<body data-page="links">
+  <div class="wrap">
+
+    <div class="head">
+      <div class="avatar"><img src="characters/processed/mascot.png" alt="Panda Palz" /></div>
+      <div class="name">Panda Palz
+        <svg class="verify" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 1.8 3 .2.9 2.9 2.2 2-1 2.9 1 2.9-2.2 2-.9 2.9-3 .2L12 22l-2.4-1.8-3-.2-.9-2.9-2.2-2 1-2.9-1-2.9 2.2-2 .9-2.9 3-.2z" fill="#4FB477"/><path d="M8.5 12.2l2.3 2.3 4.7-4.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tagline">because friends matter 🐼</div>
+    </div>
+
+    <div class="links">
+
+      <!-- FEATURED: merch registration -->
+      <a class="link featured" href="waitlist.html?src=links" data-track="links: register merch">
+        <span class="badge">Limited</span>
+        <span class="ic">🎁</span>
+        <span class="txt">
+          <span class="t">Register for the merch drop</span>
+          <span class="s">First batch is limited - get first dibs</span>
+        </span>
+        <span class="arw">›</span>
+      </a>
+
+      <div class="divider">More from us</div>
+
+      <!-- Website -->
+      <a class="link" href="home.html?src=links" data-track="links: website">
+        <span class="ic ic-web">🐼</span>
+        <span class="txt"><span class="t">Our website</span><span class="s">Meet the Palz, game & shop</span></span>
+        <span class="arw">›</span>
+      </a>
+
+      <!-- Instagram Global -->
+      <a class="link" href="https://www.instagram.com/pandapalz/" target="_blank" rel="noopener" data-track="links: ig global">
+        <span class="ic ic-ig">📸</span>
+        <span class="txt"><span class="t">Instagram - Global</span><span class="s">@pandapalz</span></span>
+        <span class="arw">›</span>
+      </a>
+
+      <!-- Instagram India (PLACEHOLDER - update href + handle) -->
+      <a class="link" href="#" target="_blank" rel="noopener" data-track="links: ig india">
+        <span class="ic ic-in">🇮🇳</span>
+        <span class="txt"><span class="t">Instagram - India</span><span class="s">@pandapalz.in · update me</span></span>
+        <span class="arw">›</span>
+      </a>
+
+      <!-- Optional socials (PLACEHOLDERS - update or delete) -->
+      <a class="link" href="#" target="_blank" rel="noopener" data-track="links: tiktok">
+        <span class="ic ic-tt">🎵</span>
+        <span class="txt"><span class="t">TikTok</span><span class="s">update me</span></span>
+        <span class="arw">›</span>
+      </a>
+
+      <a class="link" href="#" target="_blank" rel="noopener" data-track="links: youtube">
+        <span class="ic ic-yt">▶</span>
+        <span class="txt"><span class="t">YouTube</span><span class="s">update me</span></span>
+        <span class="arw">›</span>
+      </a>
+
+    </div>
+
+    <div class="foot">© 2026 Panda Palz</div>
+  </div>
+
+<script>
+  // ---- lightweight first-party analytics -> Supabase events ----
+  (function(){
+    const U='https://wivbwmbsnzbmdjwdemdi.supabase.co';
+    const K='sb_publishable_wgKqWQlp7RYZTxxYhXMfmQ_56vq-zEW';
+    const PAGE=document.body.dataset.page||location.pathname;
+    let sid=localStorage.getItem('pp_sid');
+    if(!sid){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('pp_sid',sid);}
+    function track(type,label){
+      try{
+        fetch(U+'/rest/v1/events',{method:'POST',keepalive:true,
+          headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json','Prefer':'return=minimal'},
+          body:JSON.stringify({session_id:sid,event_type:type,page:PAGE,label:label?String(label).slice(0,80):null,referrer:document.referrer||null})
+        }).catch(function(){});
+      }catch(e){}
+    }
+    window.ppTrack=track;
+    track('pageview');
+    document.addEventListener('click',function(e){
+      const el=e.target.closest('a,button'); if(!el) return;
+      const label=(el.dataset.track||el.textContent||el.getAttribute('aria-label')||el.tagName||'').trim().replace(/\s+/g,' ').slice(0,80);
+      track('click',label);
+    },true);
+  })();
+</script>
+</body>
+</html>

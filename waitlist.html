@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Panda Palz - Get first dibs 🐼</title>
+<meta name="description" content="We're making a limited first batch of Panda Palz plushies. Get first dibs - we'll message you on WhatsApp before anyone else." />
+<meta property="og:title" content="Panda Palz - Get first dibs 🐼" />
+<meta property="og:description" content="Limited first batch of Panda Palz plushies. Be first in line." />
+<meta property="og:image" content="assets/plushie-teaser.png" />
+<link rel="icon" href="characters/processed/mascot.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#F4EADB; --cream-deep:#E8DCC7; --card:#FFFDF8;
+    --ink:#2B2724; --ink-soft:#7A7066;
+    --orange:#E8912D; --orange-deep:#C9761A; --orange-soft:#FBEAD2;
+    --line:#E7DECF; --shadow:0 22px 50px -22px rgba(70,50,25,.40);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.55;
+    background:radial-gradient(120% 90% at 50% 0%, #FBF3E6 0%, var(--cream) 45%, var(--cream-deep) 100%);
+    background-attachment:fixed;
+    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+    padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,.disp{font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.08;}
+  img{display:block;max-width:100%;}
+
+  .brand{display:flex;align-items:center;gap:9px;font-family:'Fredoka';font-weight:700;font-size:1.2rem;margin-bottom:16px;}
+  .brand img{width:34px;height:34px;}
+
+  .card{width:100%;max-width:540px;background:var(--card);border-radius:30px;box-shadow:var(--shadow);
+    overflow:hidden;border:1px solid rgba(120,90,40,.08);}
+
+  .hero{width:100%;height:clamp(240px,42vh,420px);background:var(--cream-deep);overflow:hidden;}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;}
+
+  .body{padding:30px 26px 30px;}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--orange-soft);color:var(--orange-deep);
+    font-weight:800;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:14px;}
+  h1{font-size:clamp(1.7rem,5.4vw,2.2rem);letter-spacing:-.01em;}
+  h1 .hl{color:var(--orange-deep);}
+  .sub{color:var(--ink-soft);font-weight:600;font-size:1.02rem;margin:12px 0 22px;}
+
+  form{display:flex;flex-direction:column;gap:16px;}
+  .field label.q{display:block;font-family:'Fredoka';font-weight:600;font-size:1rem;margin-bottom:8px;}
+  input[type=text],input[type=tel]{
+    width:100%;border:2px solid var(--line);border-radius:13px;padding:14px 16px;font-family:'Nunito';
+    font-size:1.02rem;font-weight:700;color:var(--ink);background:#fff;transition:border .15s;
+  }
+  input::placeholder{color:#BBB2A4;font-weight:600;}
+  input:focus{outline:none;border-color:var(--orange);}
+
+  .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .opts.four{grid-template-columns:repeat(2,1fr);}
+  .opt{position:relative;}
+  .opt input{position:absolute;opacity:0;pointer-events:none;}
+  .opt label{
+    display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;
+    border:2px solid var(--line);border-radius:13px;padding:13px 10px;cursor:pointer;
+    font-family:'Fredoka';font-weight:500;font-size:1rem;color:var(--ink);background:#fff;
+    transition:border .15s,background .15s,color .15s,transform .1s;min-height:50px;
+  }
+  .opt label:hover{border-color:var(--orange);}
+  .opt input:checked + label{border-color:var(--orange);background:var(--orange);color:#fff;box-shadow:0 8px 18px -8px rgba(232,145,45,.7);}
+  .opt input:focus-visible + label{outline:3px solid var(--orange-soft);}
+
+  .btn{
+    border:none;border-radius:14px;padding:17px 22px;cursor:pointer;margin-top:4px;
+    font-family:'Fredoka';font-weight:600;font-size:1.14rem;background:var(--orange);color:#fff;
+    box-shadow:0 14px 26px -10px rgba(232,145,45,.85);transition:transform .16s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:disabled{opacity:.7;transform:none;cursor:default;}
+  .note{font-size:.86rem;color:var(--ink-soft);font-weight:700;text-align:center;margin-top:2px;}
+  .foot-link{text-align:center;margin-top:6px;font-size:.85rem;}
+  .foot-link a{color:var(--orange-deep);font-weight:800;text-decoration:none;}
+
+  /* success */
+  .success{display:none;text-align:center;padding:8px 4px 6px;}
+  .success.show{display:block;animation:pop .4s ease;}
+  @keyframes pop{from{opacity:0;transform:scale(.96);}to{opacity:1;transform:none;}}
+  .success .big{font-size:3rem;margin-bottom:6px;}
+  .success h1{margin-bottom:10px;}
+  .share{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;text-decoration:none;
+    border-radius:14px;padding:14px 24px;font-family:'Fredoka';font-weight:600;font-size:1.05rem;margin-top:18px;
+    box-shadow:0 12px 24px -10px rgba(37,211,102,.7);}
+
+  .tiny{margin-top:20px;font-size:.78rem;color:var(--ink-soft);opacity:.85;}
+
+  /* larger / desktop: give the card a touch more room */
+  @media (min-width:640px){
+    .body{padding:34px 34px 32px;}
+    .hero{height:400px;}
+  }
+  /* phones */
+  @media (max-width:480px){
+    .body{padding:24px 18px 26px;}
+    .brand{font-size:1.12rem;margin-bottom:12px;}
+  }
+  /* small phones (e.g. 360px) */
+  @media (max-width:380px){
+    h1{font-size:1.5rem;}
+    .sub{font-size:.95rem;margin:10px 0 18px;}
+    form{gap:14px;}
+    .opts{gap:8px;}
+    .opt label{font-size:.92rem;padding:12px 6px;min-height:46px;}
+    input[type=text],input[type=tel]{padding:13px 14px;}
+  }
+  /* very narrow (e.g. 320px): stack price options 1 per row so text never squishes */
+  @media (max-width:330px){
+    .opts.four{grid-template-columns:1fr;}
+  }
+  /* landscape / short screens: shrink the hero so the form stays reachable */
+  @media (max-height:560px) and (orientation:landscape){
+    body{padding-top:12px;}
+    .hero{height:180px;}
+    .body{padding:22px 22px 24px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body data-page="waitlist">
+
+  <div class="brand"><img src="characters/processed/mascot.png" alt="" /> Panda Palz</div>
+
+  <main class="card">
+    <div class="hero"><img src="assets/plushie-teaser.png" alt="Panda Palz plushie - coming soon" /></div>
+
+    <div class="body">
+      <!-- ===== capture ===== -->
+      <div id="capture">
+        <span class="pill">🐼 First batch · limited</span>
+        <h1>Get first dibs on <span class="hl">Panda Palz plushies</span></h1>
+        <p class="sub">We're making a small first batch of Panda Palz plushies. Leave your details and you'll be first in line - we'll message you on WhatsApp before we post it anywhere.</p>
+
+        <form id="leadForm">
+          <div class="field">
+            <input type="text" id="fName" placeholder="Your name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <input type="tel" id="fWhats" placeholder="WhatsApp number (e.g. +91 98765 43210)" required autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="field">
+            <input type="text" id="fCity" placeholder="Your city" required autocomplete="address-level2" />
+          </div>
+
+          <div class="field">
+            <label class="q">What price feels fair for one?</label>
+            <div class="opts four">
+              <div class="opt"><input type="radio" name="price" id="pr1" value="799" required /><label for="pr1">₹799</label></div>
+              <div class="opt"><input type="radio" name="price" id="pr2" value="999" /><label for="pr2">₹999</label></div>
+              <div class="opt"><input type="radio" name="price" id="pr3" value="1200+" /><label for="pr3">₹1200+</label></div>
+              <div class="opt"><input type="radio" name="price" id="pr4" value="free" /><label for="pr4">only if free 😅</label></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="q">Who's he for? <span style="color:var(--ink-soft);font-weight:600;font-size:.85rem;">(optional)</span></label>
+            <div class="opts">
+              <div class="opt"><input type="radio" name="whofor" id="wf1" value="self" /><label for="wf1">for me</label></div>
+              <div class="opt"><input type="radio" name="whofor" id="wf2" value="gift" /><label for="wf2">gift for someone 🎁</label></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn">Get first dibs 🐼</button>
+          <p class="note">No spam. We'll message you on WhatsApp only when the first batch is ready.</p>
+        </form>
+        <p class="foot-link"><a href="home.html">See the full crew →</a></p>
+      </div>
+
+      <!-- ===== success ===== -->
+      <div id="success" class="success">
+        <div class="big">🐼</div>
+        <h1>You're in, early Pal!</h1>
+        <p class="sub">You'll hear from us before anyone else - straight to your WhatsApp. The first batch is limited, so you're in a good spot. 💛</p>
+        <a class="share" id="shareBtn" href="#" target="_blank" rel="noopener">💬 Bring a friend along</a>
+        <p class="foot-link" style="margin-top:18px;"><a href="home.html">Meet the whole crew →</a></p>
+      </div>
+    </div>
+  </main>
+
+  <p class="tiny">© 2026 Panda Palz · because friends matter</p>
+
+<script>
+  const SUPABASE_URL='https://wivbwmbsnzbmdjwdemdi.supabase.co';
+  const SUPABASE_KEY='sb_publishable_wgKqWQlp7RYZTxxYhXMfmQ_56vq-zEW';
+
+  // capture ?src= (dm / bio / ad ...) for attribution
+  const params = new URLSearchParams(location.search);
+  const SRC = (params.get('src') || 'direct').slice(0,40);
+
+  // pre-fill WhatsApp share link
+  const shareText = encodeURIComponent("Panda Palz is dropping a limited first batch of plushies 🐼 get first dibs here: " + location.origin + location.pathname);
+  document.getElementById('shareBtn').href = "https://wa.me/?text=" + shareText;
+
+  const form = document.getElementById('leadForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const name = document.getElementById('fName').value.trim();
+    const whatsapp = document.getElementById('fWhats').value.trim();
+    const city = document.getElementById('fCity').value.trim();
+    const priceEl = form.querySelector('input[name="price"]:checked');
+    const whoEl = form.querySelector('input[name="whofor"]:checked');
+    if (!name || !whatsapp || !city || !priceEl) return;
+
+    const orig = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Saving your spot… 🐼';
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+        method:'POST',
+        headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body: JSON.stringify({
+          name, whatsapp, city,
+          price_choice: priceEl.value,
+          who_for: whoEl ? whoEl.value : null,
+          source: SRC
+        })
+      });
+      if (res.ok) {
+        try { window.ppTrack && window.ppTrack('lead'); } catch(e) {}
+        document.getElementById('capture').style.display = 'none';
+        document.getElementById('success').classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        console.error('Lead failed', res.status, await res.text());
+        btn.disabled = false; btn.textContent = orig;
+        alert("Hmm, that didn't go through - please try again in a sec. 🐼");
+      }
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false; btn.textContent = orig;
+      alert('Network hiccup - please try again. 🐼');
+    }
+  });
+</script>
+
+<script>
+  // ---- lightweight first-party analytics -> Supabase events ----
+  (function(){
+    const U='https://wivbwmbsnzbmdjwdemdi.supabase.co';
+    const K='sb_publishable_wgKqWQlp7RYZTxxYhXMfmQ_56vq-zEW';
+    const PAGE=document.body.dataset.page||location.pathname;
+    let sid=localStorage.getItem('pp_sid');
+    if(!sid){sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('pp_sid',sid);}
+    function track(type,label){
+      try{
+        fetch(U+'/rest/v1/events',{method:'POST',keepalive:true,
+          headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json','Prefer':'return=minimal'},
+          body:JSON.stringify({session_id:sid,event_type:type,page:PAGE,label:label?String(label).slice(0,80):null,referrer:document.referrer||null})
+        }).catch(function(){});
+      }catch(e){}
+    }
+    window.ppTrack=track;
+    track('pageview');
+    document.addEventListener('click',function(e){
+      const el=e.target.closest('a,button'); if(!el) return;
+      const label=(el.dataset.track||el.textContent||el.getAttribute('aria-label')||el.tagName||'').trim().replace(/\s+/g,' ').slice(0,80);
+      track('click',label);
+    },true);
+    const seen={};
+    window.addEventListener('scroll',function(){
+      const h=document.documentElement.scrollHeight-window.innerHeight; if(h<=0) return;
+      const sd=Math.round(window.scrollY/h*100);
+      [25,50,75,100].forEach(function(m){ if(sd>=m && !seen[m]){ seen[m]=1; track('scroll',m+'%'); }});
+    },{passive:true});
+  })();
+</script>
+</body>
+</html>
