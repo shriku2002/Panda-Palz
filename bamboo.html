@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<title>Pick a Bamboo 🎋 | Panda Palz</title>
+<meta name="description" content="Pick one of three bamboo stalks, follow it up through the tangle, and see what your panda brings back. Free to play - real prizes." />
+<meta property="og:title" content="Pick a Bamboo 🎋 Panda Palz" />
+<meta property="og:description" content="Three stalks. One tangle. What will your panda bring back?" />
+<meta property="og:image" content="characters/processed/mascot.png" />
+<link rel="icon" href="characters/processed/mascot.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bamboo:#4FB477; --bamboo-dark:#2E7D4F; --bamboo-soft:#DDF1E4;
+    --cream:#F6F0E5; --card:#FFFFFF; --ink:#2B2724; --ink-soft:#7A7066;
+    --melon:#FF6B81; --melon-deep:#E8506A; --orange:#E8912D;
+    --line:#ECE5D8; --shadow:0 10px 26px -14px rgba(70,50,25,.30);
+    --sky:#E8F6EC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%;}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.5;
+    background:var(--sky);height:100%;overflow:hidden;
+    -webkit-tap-highlight-color:transparent;overscroll-behavior:none;
+  }
+  h1,h2,h3,.disp{font-family:'Fredoka',sans-serif;font-weight:600;}
+  img{display:block;max-width:100%;}
+  button{font-family:inherit;}
+
+  .app{position:fixed;inset:0;display:flex;flex-direction:column;}
+
+  /* ---------------- generic screen ---------------- */
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;}
+  .screen.show{display:flex;}
+
+  /* ---------------- 1. GATE ---------------- */
+  #scr-gate{
+    background:radial-gradient(120% 60% at 50% 0%, #FBF6EC 0%, var(--cream) 55%, #EDE5D6 100%);
+    overflow-y:auto;align-items:center;
+    padding:max(20px,env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  .gate-wrap{width:100%;max-width:440px;margin:auto;text-align:center;}
+  .pill{display:inline-block;background:var(--bamboo-soft);color:var(--bamboo-dark);font-weight:800;
+    font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:12px;}
+  .gate-wrap h1{font-size:clamp(1.75rem,7vw,2.3rem);font-weight:700;line-height:1.15;}
+  .gate-wrap h1 .hl{color:var(--bamboo-dark);}
+  .gate-sub{color:var(--ink-soft);font-weight:700;margin-top:8px;font-size:.98rem;}
+  .stalk-peek{display:flex;justify-content:center;gap:16px;margin:16px 0 6px;height:74px;align-items:flex-end;}
+  .stalk-peek i{display:block;width:26px;border-radius:9px 9px 0 0;box-shadow:inset 0 0 0 2.5px rgba(0,0,0,.72);
+    animation:sway 3.2s ease-in-out infinite;}
+  .stalk-peek i:nth-child(1){height:56px;background:var(--bamboo);animation-delay:0s;}
+  .stalk-peek i:nth-child(2){height:70px;background:var(--melon);animation-delay:.35s;}
+  .stalk-peek i:nth-child(3){height:48px;background:var(--orange);animation-delay:.7s;}
+  @keyframes sway{0%,100%{transform:translateY(0) rotate(-1.5deg);}50%{transform:translateY(-6px) rotate(1.5deg);}}
+  .gate-panda{width:104px;margin:2px auto 10px;}
+
+  .gate-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:18px 16px;margin-top:12px;text-align:left;}
+  .gate-card .lbl{font-weight:800;font-size:.8rem;color:var(--ink-soft);letter-spacing:.04em;
+    text-transform:uppercase;margin-bottom:9px;text-align:center;}
+  .gate-card input{width:100%;padding:14px 15px;border:2px solid var(--line);border-radius:13px;
+    font-size:1rem;font-weight:700;font-family:inherit;color:var(--ink);background:#FDFBF7;margin-bottom:11px;}
+  .gate-card input::placeholder{color:#BBB2A4;font-weight:600;}
+  .gate-card input:focus{outline:none;border-color:var(--bamboo);}
+  .btn{display:block;width:100%;border:none;cursor:pointer;border-radius:14px;padding:16px;
+    font-family:'Fredoka';font-weight:600;font-size:1.1rem;color:#fff;
+    background:linear-gradient(135deg,var(--bamboo) 0%,var(--bamboo-dark) 100%);
+    box-shadow:0 14px 26px -10px rgba(46,125,79,.8);transition:transform .16s;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:translateY(0);}
+  .btn:disabled{opacity:.65;transform:none;cursor:default;}
+  .btn.pink{background:linear-gradient(135deg,var(--melon) 0%,var(--melon-deep) 100%);
+    box-shadow:0 14px 26px -10px rgba(232,80,106,.75);}
+  .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none;font-size:1rem;padding:13px;}
+  .fine{font-size:.76rem;color:var(--ink-soft);font-weight:700;text-align:center;margin-top:10px;line-height:1.4;}
+  .prize-strip{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap;}
+  .prize-strip span{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;
+    font-size:.78rem;font-weight:800;color:var(--ink-soft);box-shadow:var(--shadow);}
+  .back-link{display:inline-block;margin-top:18px;color:var(--ink-soft);font-weight:800;font-size:.84rem;text-decoration:none;}
+
+  /* ---------------- 2. GAME STAGE ---------------- */
+  #scr-game{background:var(--sky);}
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:8px;
+    padding:max(10px,env(safe-area-inset-top)) 14px 10px;
+    background:linear-gradient(180deg,rgba(232,246,236,.98) 55%,rgba(232,246,236,0));pointer-events:none;}
+  .topbar .who{font-family:'Fredoka';font-weight:600;font-size:1rem;flex:1;}
+  .topbar .who small{display:block;font-family:'Nunito';font-weight:800;font-size:.72rem;color:var(--ink-soft);}
+  .topbar .logo{width:34px;height:34px;border-radius:50%;background:#fff;padding:3px;box-shadow:var(--shadow);flex:none;}
+
+  .stage{position:absolute;inset:0;overflow:hidden;}
+  .track{position:absolute;left:0;top:0;width:100%;will-change:transform;}
+  .track svg{display:block;width:100%;height:100%;}
+
+  /* climber */
+  #climber{position:absolute;width:76px;margin-left:-38px;margin-top:-46px;z-index:4;
+    filter:drop-shadow(0 8px 12px rgba(60,45,20,.28));transition:none;}
+  #climber img{width:100%;}
+
+  /* prize bubbles at the top of the vine */
+  .prize-node{position:absolute;transform:translate(-50%,-100%);z-index:3;text-align:center;width:104px;margin-left:0;}
+  .prize-node .bub{width:84px;height:84px;margin:0 auto;border-radius:50%;background:#fff;
+    border:3px solid var(--ink);display:grid;place-items:center;font-size:2.4rem;
+    box-shadow:0 10px 18px -8px rgba(60,45,20,.45);}
+  .prize-node.win .bub{animation:pop 1.1s cubic-bezier(.2,1.6,.4,1) 1;}
+  @keyframes pop{0%{transform:scale(.4);}60%{transform:scale(1.18);}100%{transform:scale(1);}}
+  .prize-node .nm{font-family:'Fredoka';font-weight:600;font-size:.82rem;margin-top:6px;
+    background:#fff;border-radius:999px;padding:2px 8px;display:inline-block;box-shadow:var(--shadow);}
+
+  /* floating deco stickers */
+  .deco{position:absolute;font-size:2rem;z-index:2;opacity:.95;transform:translate(-50%,-50%);
+    filter:drop-shadow(0 6px 8px rgba(60,45,20,.18));}
+
+  /* choose bar */
+  .choosebar{position:absolute;left:0;right:0;bottom:0;z-index:7;
+    padding:14px 12px calc(16px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(232,246,236,0),rgba(232,246,236,.97) 34%);}
+  .choose-q{text-align:center;font-family:'Fredoka';font-weight:600;font-size:1.35rem;margin-bottom:12px;}
+  .choose-q small{display:block;font-family:'Nunito';font-weight:800;font-size:.8rem;color:var(--ink-soft);margin-top:2px;}
+  .choices{display:flex;gap:10px;}
+  .choice{flex:1;border:3px solid var(--ink);border-radius:16px;padding:12px 4px 10px;background:#fff;
+    cursor:pointer;font-family:'Fredoka';font-weight:600;font-size:1rem;color:var(--ink);
+    box-shadow:0 6px 0 rgba(43,39,36,.85);transition:transform .12s,box-shadow .12s;}
+  .choice:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(43,39,36,.85);}
+  .choice .swatch{display:block;height:34px;border-radius:9px;margin:0 auto 7px;width:30px;border:2.5px solid var(--ink);
+    background-image:linear-gradient(180deg,rgba(0,0,0,.22) 0 3px,transparent 3px 100%),
+                     linear-gradient(90deg,rgba(255,255,255,.5) 0 5px,transparent 5px 100%);
+    background-repeat:no-repeat;background-position:0 12px,6px 0;}
+  .choice[disabled]{opacity:.45;}
+
+  /* countdown */
+  .count{position:absolute;inset:0;z-index:9;display:none;place-items:center;pointer-events:none;}
+  .count.show{display:grid;}
+  .count b{font-family:'Fredoka';font-weight:700;font-size:6rem;color:var(--ink);
+    text-shadow:0 6px 0 #fff, 0 0 26px rgba(255,255,255,.9);animation:cbeat .82s ease-out;}
+  @keyframes cbeat{0%{transform:scale(2.2);opacity:0;}30%{transform:scale(1);opacity:1;}100%{transform:scale(.86);opacity:0;}}
+
+  /* speed lines while climbing */
+  .rush{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .5s;}
+  .rush.on{opacity:1;}
+  .rush i{position:absolute;width:3px;border-radius:3px;background:rgba(255,255,255,.85);animation:rush .55s linear infinite;}
+  @keyframes rush{from{transform:translateY(-120%);}to{transform:translateY(320%);}}
+
+  /* ---------------- 3. RESULT ---------------- */
+  #scr-result{background:rgba(43,39,36,.55);backdrop-filter:blur(3px);z-index:20;
+    align-items:center;justify-content:center;padding:18px;overflow-y:auto;}
+  .res-card{width:100%;max-width:400px;background:var(--card);border-radius:24px;padding:24px 20px;
+    text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);margin:auto;
+    animation:rise .45s cubic-bezier(.2,1.4,.4,1);}
+  @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96);}to{opacity:1;transform:none;}}
+  .res-emoji{font-size:4.4rem;line-height:1;}
+  .res-card h2{font-size:1.7rem;margin-top:8px;font-weight:700;}
+  .res-tag{font-weight:800;color:var(--ink-soft);font-size:.92rem;margin-top:6px;}
+  .res-body{background:var(--bamboo-soft);border-radius:16px;padding:14px;margin:16px 0 6px;font-weight:700;font-size:.95rem;}
+  .code{display:block;font-family:'Fredoka';font-weight:700;font-size:1.35rem;letter-spacing:.09em;
+    background:#fff;border:2.5px dashed var(--bamboo);border-radius:12px;padding:11px;margin-top:10px;color:var(--bamboo-dark);}
+  .res-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+  .res-actions a.btn{text-decoration:none;text-align:center;}
+  .again{margin-top:14px;background:none;border:none;color:var(--ink-soft);font-weight:800;
+    font-size:.85rem;cursor:pointer;text-decoration:underline;}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden;}
+  .confetti i{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15;}}
+
+  @media (max-height:640px){
+    .choose-q{font-size:1.15rem;margin-bottom:8px;}
+    .gate-panda{width:80px;}
+    .stalk-peek{height:56px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .stalk-peek i{animation:none;}
+  }
+</style>
+</head>
+<body data-page="bamboo-game">
+<div class="app">
+
+  <!-- ==================== 1. ENTRY / LEAD GATE ==================== -->
+  <section class="screen show" id="scr-gate">
+    <div class="gate-wrap">
+      <span class="pill">🎋 Free mini game</span>
+      <h1>Pick a bamboo.<br><span class="hl">Win something.</span></h1>
+      <div class="stalk-peek"><i></i><i></i><i></i></div>
+      <img class="gate-panda" src="characters/processed/mascot.png" alt="Panda Palz mascot" />
+      <p class="gate-sub">Three stalks go up into a big tangle. Only one thing waits at the end of yours. Pick wrong and… well, pandas eat a lot. 💩</p>
+
+      <form class="gate-card" id="gateForm" novalidate>
+        <div class="lbl">Enter to play</div>
+        <input type="text" id="gName" placeholder="Your name" autocomplete="name" required maxlength="60" />
+        <input type="email" id="gEmail" placeholder="you@email.com" autocomplete="email" required maxlength="120" inputmode="email" />
+        <button class="btn" type="submit" id="gBtn">Let's climb 🐼</button>
+        <p class="fine">We'll only email you about drops &amp; prizes. No spam, promise.</p>
+      </form>
+
+      <div class="prize-strip">
+        <span>🎋 Golden Bamboo</span><span>🍰 Cake</span><span>🍪 Cookie</span><span>💩 …that</span>
+      </div>
+      <a class="back-link" href="index.html">‹ back to Panda Palz</a>
+    </div>
+  </section>
+
+  <!-- ==================== 2. GAME ==================== -->
+  <section class="screen" id="scr-game">
+    <div class="stage" id="stage">
+      <div class="track" id="track">
+        <svg id="vine" preserveAspectRatio="xMidYMin meet" aria-hidden="true"></svg>
+        <div id="climber"><img src="characters/processed/mascot.png" alt="" /></div>
+      </div>
+    </div>
+
+    <div class="rush" id="rush"></div>
+
+    <div class="topbar">
+      <img class="logo" src="characters/processed/mascot.png" alt="" />
+      <div class="who" id="who">Panda Palz<small>Bamboo Pick</small></div>
+    </div>
+
+    <div class="count" id="count"><b id="countNum">3</b></div>
+
+    <div class="choosebar" id="choosebar">
+      <div class="choose-q">Choose a bamboo 🎋<small>tap one — no take-backs</small></div>
+      <div class="choices">
+        <button class="choice" data-lane="0"><span class="swatch" style="background:#4FB477"></span>1</button>
+        <button class="choice" data-lane="1"><span class="swatch" style="background:#FF6B81"></span>2</button>
+        <button class="choice" data-lane="2"><span class="swatch" style="background:#E8912D"></span>3</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. RESULT ==================== -->
+  <section class="screen" id="scr-result">
+    <div class="res-card">
+      <div class="res-emoji" id="rEmoji">🎋</div>
+      <h2 id="rTitle">Golden Bamboo!</h2>
+      <div class="res-tag" id="rTag">the rarest stalk in the forest</div>
+      <div class="res-body">
+        <span id="rDesc">You won something good.</span>
+        <span class="code" id="rCode">PANDA-0000</span>
+      </div>
+      <p class="fine" id="rNote">Screenshot this and DM it to <b>@pandapalz</b> to claim.</p>
+      <div class="res-actions">
+        <a class="btn pink" id="rCta" href="waitlist.html?src=bamboo-game">Claim it 🎁</a>
+        <button class="btn ghost" id="rShare">Share this 📲</button>
+      </div>
+      <button class="again" id="rAgain">play again (just for fun)</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================================
+   PANDA PALZ — "PICK A BAMBOO"
+   Tweak everything you care about in CONFIG below.
+   ========================================================================= */
+const CONFIG = {
+  // Prize pool. 3 distinct prizes are drawn per round (weighted) and dealt to
+  // the 3 tops of the vine at random. Lower weight = shows up less often.
+  prizes: [
+    { id:'golden', weight:1,  emoji:'🎋', title:'Golden Bamboo!', tag:'the rarest stalk in the forest',
+      desc:'You just won <b>early access to the first plushie batch + 20% off</b> your order.',
+      codePrefix:'PP-GOLD', cta:'Lock in my plushie 🧸', ctaHref:'waitlist.html?src=bamboo-gold',
+      note:'Save this code — you\'ll need it when the drop opens.' },
+
+    { id:'cake', weight:4, emoji:'🍰', title:'Strawberry Cake!', tag:'panda approved',
+      desc:'You won the full <b>Panda Palz wallpaper pack</b> — all 5 characters, phone size.',
+      codePrefix:'PP-CAKE', cta:'Download my wallpapers 📱', ctaHref:'freebies/wallpapers/pandapalz-wallpapers.zip',
+      note:'Tap download, then set your favourite Pal as your lock screen.' },
+
+    { id:'cookie', weight:4, emoji:'🍪', title:'Cookie!', tag:'small but honest work',
+      desc:'You won <b>10% off the merch drop</b> plus the wallpaper pack.',
+      codePrefix:'PP-COOKIE', cta:'Get on the drop list 🎁', ctaHref:'waitlist.html?src=bamboo-cookie',
+      note:'Show this code when the merch drop opens.' },
+
+    { id:'poop', weight:3, emoji:'💩', title:'…Bamboo poop.', tag:'somebody had to get it',
+      desc:'Rough. But nobody leaves empty-pawed — here\'s the <b>wallpaper pack</b> as a pity gift.',
+      codePrefix:'PP-OOPS', cta:'Take the pity wallpapers 😭', ctaHref:'freebies/wallpapers/pandapalz-wallpapers.zip',
+      note:'Come back tomorrow — the tangle re-shuffles every day.' }
+  ],
+  climbMs: 7200,           // how long the climb up takes
+  rows: 11,                // number of weave rows (more = more tangled)
+  supabaseUrl: 'https://wivbwmbsnzbmdjwdemdi.supabase.co',
+  supabaseKey: 'sb_publishable_wgKqWQlp7RYZTxxYhXMfmQ_56vq-zEW',
+  shareUrl: location.origin + location.pathname
+};
+
+/* ---------------- geometry ---------------- */
+const VW = 360, LANES = [60, 180, 300], BOT_PAD = 230, TOP_PAD = 300, ROW_H = 200;
+const ROWS = CONFIG.rows;
+const VH = TOP_PAD + ROWS * ROW_H + BOT_PAD;
+const STALK_COLORS = ['#4FB477', '#FF6B81', '#E8912D'];
+const STALK_DARK   = ['#2E7D4F', '#C43E56', '#B76A16'];
+const DECO = ['🍡','⭐','🍓','💚','🍵','🎍','✨','🍥','🧋','⭐'];
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), track = $('track'), vine = $('vine'), climber = $('climber');
+
+let scale = 1, player = null, round = null, busy = false, funMode = false;
+
+/* =========================================================================
+   ROUND SETUP — build the tangle
+   ========================================================================= */
+function weightedPickDistinct(pool, n){
+  const src = pool.slice(), out = [];
+  while (out.length < n && src.length){
+    const total = src.reduce((s,p)=>s+p.weight,0);
+    let r = Math.random()*total, i = 0;
+    while (r > src[i].weight){ r -= src[i].weight; i++; }
+    out.push(src.splice(i,1)[0]);
+  }
+  return out;
+}
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+// lane occupancy per row, with genuine crossings
+function buildLaneSeq(){
+  let perm = [0,1,2];                        // perm[stalk] = lane at this row
+  const seq = [[...perm]];
+  for (let r = 1; r <= ROWS; r++){
+    const roll = Math.random();
+    if (roll < 0.24){ /* straight row, lets the eye relax */ }
+    else if (roll < 0.82){                   // swap two stalks' lanes
+      const a = (Math.random()*3)|0; let b = (a + 1 + ((Math.random()*2)|0)) % 3;
+      const tmp = perm[a]; perm[a] = perm[b]; perm[b] = tmp;
+    } else {                                 // 3-way rotation = maximum chaos
+      perm = Math.random() < .5 ? [perm[2],perm[0],perm[1]] : [perm[1],perm[2],perm[0]];
+    }
+    seq.push([...perm]);
+  }
+  return seq;
+}
+
+// Catmull-Rom -> cubic bezier control points for a point list
+function bezierSegments(pts){
+  const seg = [];
+  for (let i = 0; i < pts.length - 1; i++){
+    const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || pts[i+1];
+    seg.push({
+      a: p1,
+      c1: { x: p1.x + (p2.x - p0.x)/6, y: p1.y + (p2.y - p0.y)/6 },
+      c2: { x: p2.x - (p3.x - p1.x)/6, y: p2.y - (p3.y - p1.y)/6 },
+      b: p2
+    });
+  }
+  return seg;
+}
+const segD = s => `M ${s.a.x} ${s.a.y} C ${s.c1.x} ${s.c1.y}, ${s.c2.x} ${s.c2.y}, ${s.b.x} ${s.b.y}`;
+const fullD = segs => segs.reduce((d,s,i)=> d + (i ? ` C ${s.c1.x} ${s.c1.y}, ${s.c2.x} ${s.c2.y}, ${s.b.x} ${s.b.y}`
+                                                  : `M ${s.a.x} ${s.a.y} C ${s.c1.x} ${s.c1.y}, ${s.c2.x} ${s.c2.y}, ${s.b.x} ${s.b.y}`), '');
+
+function svgEl(name, attrs){
+  const e = document.createElementNS('http://www.w3.org/2000/svg', name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+
+function newRound(){
+  const laneSeq = buildLaneSeq();
+
+  // points bottom -> top for each stalk
+  const stalks = [0,1,2].map(s => {
+    const pts = [];
+    pts.push({ x: LANES[laneSeq[0][s]], y: VH + 30 });                    // tail runs off the bottom edge
+    for (let r = 0; r <= ROWS; r++) pts.push({ x: LANES[laneSeq[r][s]], y: VH - BOT_PAD - r*ROW_H });
+    pts.push({ x: LANES[laneSeq[ROWS][s]], y: TOP_PAD - 70 });            // straight run into the prize
+    return { pts, segs: bezierSegments(pts), endLane: laneSeq[ROWS][s] };
+  });
+
+  const prizes = shuffle(weightedPickDistinct(CONFIG.prizes, 3));         // prizes[lane] at the top
+  round = { stalks, prizes, laneSeq };
+  drawVine();
+  return round;
+}
+
+function drawVine(){
+  vine.setAttribute('viewBox', `0 0 ${VW} ${VH}`);
+  vine.innerHTML = '';
+  track.querySelectorAll('.prize-node,.deco').forEach(n => n.remove());
+
+  // soft background bands so the climb reads as movement
+  for (let r = 0; r <= ROWS + 1; r++){
+    if (r % 2) continue;
+    vine.appendChild(svgEl('rect', { x:0, y: VH - BOT_PAD - r*ROW_H, width:VW, height:ROW_H,
+      fill:'#ffffff', opacity:.35 }));
+  }
+
+  // full hidden paths (used for the climber's motion)
+  const hidden = svgEl('g', { opacity:0 });
+  round.stalks.forEach((st, s) => {
+    const p = svgEl('path', { d: fullD(st.segs), fill:'none', stroke:'none', id:'fullpath'+s });
+    hidden.appendChild(p); st.pathEl = p;
+  });
+  vine.appendChild(hidden);
+
+  // woven ribbons: draw row by row, rotating which stalk lands on top
+  const nSeg = round.stalks[0].segs.length;
+  for (let i = 0; i < nSeg; i++){
+    const order = [0,1,2].map(k => (k + i) % 3);
+    order.forEach(s => {
+      const d = segD(round.stalks[s].segs[i]);
+      vine.appendChild(svgEl('path', { d, fill:'none', stroke:'#2B2724', 'stroke-width':30, 'stroke-linecap':'round' }));
+      vine.appendChild(svgEl('path', { d, fill:'none', stroke:STALK_COLORS[s], 'stroke-width':24, 'stroke-linecap':'round' }));
+      // bamboo node rings
+      vine.appendChild(svgEl('path', { d, fill:'none', stroke:STALK_DARK[s], 'stroke-width':24,
+        'stroke-dasharray':'4 76', 'stroke-dashoffset': (s*23) % 80, opacity:.55 }));
+      // gloss
+      vine.appendChild(svgEl('path', { d, fill:'none', stroke:'rgba(255,255,255,.45)', 'stroke-width':6,
+        'stroke-linecap':'round', transform:'translate(-6,0)' }));
+    });
+  }
+
+  // prize bubbles at the top of each lane
+  round.prizes.forEach((pz, lane) => {
+    const node = document.createElement('div');
+    node.className = 'prize-node';
+    node.dataset.lane = lane;
+    node.innerHTML = `<div class="bub">${pz.emoji}</div>`;
+    track.appendChild(node);
+    place(node, LANES[lane], TOP_PAD - 74);
+  });
+
+  // deco stickers scattered along the way
+  DECO.forEach((d, i) => {
+    const el = document.createElement('div');
+    el.className = 'deco'; el.textContent = d;
+    track.appendChild(el);
+    const y = VH - BOT_PAD - (i + .5) * (ROWS * ROW_H / DECO.length);
+    const x = (i % 2 ? 26 : 334) + (Math.random()*20 - 10);
+    place(el, x, y);
+    el.style.fontSize = (1.5 + Math.random()) + 'rem';
+  });
+}
+
+function place(el, x, y){ el.style.left = (x / VW * 100) + '%'; el.style.top = (y / VH * 100) + '%'; }
+
+/* =========================================================================
+   CAMERA + CLIMB
+   ========================================================================= */
+function layout(){
+  const w = stage.clientWidth;
+  scale = w / VW;
+  track.style.height = (VH * scale) + 'px';
+}
+function camTo(y){                                    // centre user-unit y in the stage
+  const target = y * scale - stage.clientHeight * 0.62;
+  const max = VH * scale - stage.clientHeight;
+  track.style.transform = `translateY(${-Math.max(0, Math.min(max, target))}px)`;
+}
+const easeInOut = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+
+function startClimb(lane){
+  const st = round.stalks[lane];          // stalk s starts in lane s at the bottom
+  const L  = st.pathEl.getTotalLength();  // length 0 = bottom tail, L = top of the stalk
+  const t0 = performance.now();
+  $('rush').classList.add('on');
+  climber.style.opacity = 1;
+
+  function frame(now){
+    const raw = Math.min(1, (now - t0) / CONFIG.climbMs);
+    const u = easeInOut(raw);
+    const p  = st.pathEl.getPointAtLength(L * u);
+    const q  = st.pathEl.getPointAtLength(Math.min(L, L * u + 24));
+    const ang = Math.atan2(q.x - p.x, -(q.y - p.y)) * 180 / Math.PI;
+    climber.style.left = (p.x / VW * 100) + '%';
+    climber.style.top  = (p.y / VH * 100) + '%';
+    climber.style.transform = `rotate(${Math.max(-26, Math.min(26, ang))}deg)`;
+    camTo(p.y);
+    if (raw < 1) requestAnimationFrame(frame);
+    else finish(st);
+  }
+  requestAnimationFrame(frame);
+}
+
+function finish(st){
+  $('rush').classList.remove('on');
+  const lane = st.endLane;
+  const node = track.querySelector('.prize-node[data-lane="'+lane+'"]');
+  if (node) node.classList.add('win');
+  setTimeout(() => showResult(round.prizes[lane]), 900);
+}
+
+/* =========================================================================
+   RESULT
+   ========================================================================= */
+function makeCode(prefix){
+  const s = 'ACDEFHJKLMNPRTUVWXY3479';
+  let out = '';
+  for (let i = 0; i < 4; i++) out += s[(Math.random()*s.length)|0];
+  return prefix + '-' + out;
+}
+
+function showResult(pz){
+  const code = makeCode(pz.codePrefix);
+  $('rEmoji').textContent = pz.emoji;
+  $('rTitle').textContent = pz.title;
+  $('rTag').textContent   = pz.tag;
+  $('rDesc').innerHTML    = pz.desc;
+  $('rCode').textContent  = code;
+  $('rNote').innerHTML    = pz.note;
+  $('rCta').textContent   = pz.cta;
+  $('rCta').href          = pz.ctaHref;
+  if (/\.zip($|\?)/.test(pz.ctaHref)) $('rCta').setAttribute('download', '');
+  else $('rCta').removeAttribute('download');
+
+  if (funMode){
+    $('rNote').innerHTML = '<b>Practice round</b> — you already claimed today\'s prize. Come back tomorrow for a real one!';
+    $('rCode').textContent = 'FUN-ROUND';
+  }
+
+  $('scr-result').classList.add('show');
+  if (pz.id !== 'poop') confetti();
+
+  if (!funMode){
+    track_ev('game_result', pz.id + ' ' + code);
+    savePlay(pz, code);
+  }
+}
+
+function confetti(){
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  const cols = ['#4FB477','#FF6B81','#E8912D','#F3D08A','#2E7D4F'];
+  for (let i = 0; i < 42; i++){
+    const c = document.createElement('i');
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.top = (-12 - Math.random()*22) + 'vh';
+    c.style.background = cols[(Math.random()*cols.length)|0];
+    c.style.animationDuration = (1.7 + Math.random()*1.5) + 's';
+    c.style.animationDelay = (Math.random()*.5) + 's';
+    box.appendChild(c);
+  }
+  document.body.appendChild(box);
+  setTimeout(() => box.remove(), 4200);
+}
+
+/* =========================================================================
+   SUPABASE (lead capture + play log)
+   ========================================================================= */
+async function saveLead(name, email){
+  const res = await fetch(CONFIG.supabaseUrl + '/rest/v1/signups', {
+    method:'POST',
+    headers:{ apikey:CONFIG.supabaseKey, Authorization:'Bearer ' + CONFIG.supabaseKey,
+              'Content-Type':'application/json', Prefer:'return=minimal' },
+    body: JSON.stringify({ name, email, source:'bamboo-game' })
+  });
+  // 409 = already on the list. That's a pass, not a failure.
+  return res.ok || res.status === 409;
+}
+function savePlay(pz, code){
+  try{
+    localStorage.setItem('pp_bamboo_last', JSON.stringify({ day: today(), prize: pz.id, code }));
+  }catch(e){}
+}
+function track_ev(type, label){ try{ window.ppTrack && window.ppTrack(type, label); }catch(e){} }
+const today = () => new Date().toISOString().slice(0,10);
+
+/* =========================================================================
+   FLOW
+   ========================================================================= */
+function goGame(){
+  $('scr-gate').classList.remove('show');
+  $('scr-game').classList.add('show');
+  $('who').innerHTML = (player.name ? esc(player.name.split(' ')[0]) : 'Panda Palz') +
+                       '<small>' + (funMode ? 'practice round' : 'one pick — make it count') + '</small>';
+  layout();
+  newRound();
+  climber.style.opacity = 0;
+  camTo(VH);                                       // start at the bottom of the vine
+  $('choosebar').style.display = '';
+  [...document.querySelectorAll('.choice')].forEach(b => b.disabled = false);
+  busy = false;
+  track_ev('game_start', funMode ? 'fun' : 'real');
+}
+const esc = s => String(s).replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+
+function countdown(done){
+  const c = $('count'), n = $('countNum');
+  const steps = ['3','2','1','GO!'];
+  let i = 0;
+  c.classList.add('show');
+  (function step(){
+    n.textContent = steps[i];
+    n.style.animation = 'none'; void n.offsetWidth; n.style.animation = '';
+    n.style.fontSize = steps[i] === 'GO!' ? '4.4rem' : '6rem';
+    i++;
+    if (i < steps.length) setTimeout(step, 800);
+    else setTimeout(() => { c.classList.remove('show'); done(); }, 620);
+  })();
+}
+
+/* ---- gate ---- */
+$('gateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('gBtn');
+  const name = $('gName').value.trim();
+  const email = $('gEmail').value.trim();
+  if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+    alert('Pop in your name and a real email so we can send your prize 🐼');
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Heading into the forest…';
+  let ok = false;
+  try { ok = await saveLead(name, email); } catch(err){ ok = false; }
+  if (!ok){
+    btn.disabled = false; btn.textContent = "Let's climb 🐼";
+    alert("That didn't save — check your connection and try again. 🐼");
+    return;
+  }
+  player = { name, email };
+  try { localStorage.setItem('pp_bamboo_player', JSON.stringify(player)); } catch(e){}
+  track_ev('lead', 'bamboo-game');
+
+  // one real prize per day, extra plays are practice rounds
+  let last = null;
+  try { last = JSON.parse(localStorage.getItem('pp_bamboo_last') || 'null'); } catch(e){}
+  funMode = !!(last && last.day === today());
+  goGame();
+});
+
+/* returning player: skip the form */
+(function prefill(){
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem('pp_bamboo_player') || 'null'); } catch(e){}
+  if (!p) return;
+  $('gName').value = p.name || '';
+  $('gEmail').value = p.email || '';
+  $('gBtn').textContent = 'Welcome back — climb 🐼';
+})();
+
+/* ---- pick a stalk ---- */
+document.querySelectorAll('.choice').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (busy) return;
+    busy = true;
+    const lane = +btn.dataset.lane;
+    [...document.querySelectorAll('.choice')].forEach(b => b.disabled = true);
+    track_ev('game_pick', 'stalk ' + (lane+1));
+    setTimeout(() => { $('choosebar').style.display = 'none'; }, 260);
+    countdown(() => startClimb(lane));
+  });
+});
+
+/* ---- result actions ---- */
+$('rAgain').addEventListener('click', () => {
+  funMode = true;
+  $('scr-result').classList.remove('show');
+  goGame();
+});
+$('rShare').addEventListener('click', async () => {
+  const txt = 'I picked a bamboo and got ' + $('rEmoji').textContent + ' ' + $('rTitle').textContent +
+              ' 🐼 try yours: ' + CONFIG.shareUrl;
+  track_ev('click', 'bamboo share');
+  if (navigator.share){ try { await navigator.share({ title:'Panda Palz — Pick a Bamboo', text: txt, url: CONFIG.shareUrl }); return; } catch(e){} }
+  try { await navigator.clipboard.writeText(txt); alert('Copied! Paste it anywhere 🐼'); }
+  catch(e){ window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); }
+});
+
+/* ---- speed lines ---- */
+(function buildRush(){
+  const r = $('rush');
+  for (let i = 0; i < 16; i++){
+    const s = document.createElement('i');
+    s.style.left = Math.random()*100 + '%';
+    s.style.height = (40 + Math.random()*90) + 'px';
+    s.style.animationDuration = (.35 + Math.random()*.4) + 's';
+    s.style.animationDelay = (Math.random()*.6) + 's';
+    s.style.opacity = .25 + Math.random()*.5;
+    r.appendChild(s);
+  }
+})();
+
+window.addEventListener('resize', () => {
+  if (!round) return;
+  const wasBottom = !busy;
+  layout();
+  if (wasBottom) camTo(VH);
+});
+
+/* ---- first-party analytics (same as the rest of the site) ---- */
+(function(){
+  const U = CONFIG.supabaseUrl, K = CONFIG.supabaseKey;
+  const PAGE = document.body.dataset.page || location.pathname;
+  let sid = localStorage.getItem('pp_sid');
+  if (!sid){ sid = Date.now().toString(36) + Math.random().toString(36).slice(2,8); localStorage.setItem('pp_sid', sid); }
+  function track(type, label){
+    try{
+      fetch(U + '/rest/v1/events', { method:'POST', keepalive:true,
+        headers:{ apikey:K, Authorization:'Bearer ' + K, 'Content-Type':'application/json', Prefer:'return=minimal' },
+        body: JSON.stringify({ session_id:sid, event_type:type, page:PAGE,
+          label: label ? String(label).slice(0,80) : null, referrer: document.referrer || null })
+      }).catch(function(){});
+    }catch(e){}
+  }
+  window.ppTrack = track;
+  track('pageview');
+  document.addEventListener('click', function(e){
+    const el = e.target.closest('a,button'); if (!el) return;
+    const label = (el.dataset.track || el.textContent || el.tagName || '').trim().replace(/\s+/g,' ').slice(0,80);
+    track('click', label);
+  }, true);
+})();
+</script>
+</body>
+</html>

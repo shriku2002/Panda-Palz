@@ -52,8 +52,8 @@
   .link:active{transform:translateY(-1px);}
   .link .ic{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:1.25rem;}
   .link .txt{flex:1;min-width:0;}
-  .link .t{font-family:'Fredoka';font-weight:600;font-size:1.06rem;line-height:1.15;}
-  .link .s{font-size:.82rem;color:var(--ink-soft);font-weight:700;margin-top:1px;}
+  .link .t{display:block;font-family:'Fredoka';font-weight:600;font-size:1.06rem;line-height:1.15;}
+  .link .s{display:block;font-size:.82rem;color:var(--ink-soft);font-weight:700;margin-top:1px;}
   .link .arw{color:var(--ink-soft);font-weight:800;flex:none;opacity:.5;}
 
   /* featured merch button */
@@ -107,6 +107,16 @@
         <span class="txt">
           <span class="t">Register for the merch drop</span>
           <span class="s">First batch is limited - get first dibs</span>
+        </span>
+        <span class="arw">›</span>
+      </a>
+
+      <!-- Bamboo game -->
+      <a class="link" href="bamboo.html?src=links" data-track="links: bamboo game">
+        <span class="ic" style="background:var(--bamboo-soft)">🎋</span>
+        <span class="txt">
+          <span class="t">Play: Pick a Bamboo</span>
+          <span class="s">Everyone wins something · 20 seconds</span>
         </span>
         <span class="arw">›</span>
       </a>
