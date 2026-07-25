@@ -83,7 +83,14 @@
   .back-link{display:inline-block;margin-top:18px;color:var(--ink-soft);font-weight:800;font-size:.84rem;text-decoration:none;}
 
   /* ---------------- 2. GAME STAGE ---------------- */
-  #scr-game{background:var(--sky);}
+  /* The game is authored for a phone. On anything wider we cap it to a phone-width
+     column so the bamboo never balloons into giant pillars. */
+  #scr-game{background:var(--sky);align-items:center;}
+  .phone{position:relative;width:100%;max-width:460px;height:100%;overflow:hidden;background:var(--sky);}
+  @media (min-width:520px){
+    #scr-game{background:#D6EBDD;}
+    .phone{box-shadow:0 0 0 1px rgba(43,39,36,.07), 0 24px 60px -28px rgba(43,39,36,.55);}
+  }
   .topbar{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:8px;
     padding:max(10px,env(safe-area-inset-top)) 14px 10px;
     background:linear-gradient(180deg,rgba(232,246,236,.98) 55%,rgba(232,246,236,0));pointer-events:none;}
@@ -145,8 +152,10 @@
   @keyframes rush{from{transform:translateY(-120%);}to{transform:translateY(320%);}}
 
   /* ---------------- 3. RESULT ---------------- */
+  /* justify-content:center would clip the top of a card taller than the screen and
+     make it unscrollable — flex-start + margin:auto centres it but still scrolls. */
   #scr-result{background:rgba(43,39,36,.55);backdrop-filter:blur(3px);z-index:20;
-    align-items:center;justify-content:center;padding:18px;overflow-y:auto;}
+    align-items:center;justify-content:flex-start;padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch;}
   .res-card{width:100%;max-width:400px;background:var(--card);border-radius:24px;padding:24px 20px;
     text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);margin:auto;
     animation:rise .45s cubic-bezier(.2,1.4,.4,1);}
@@ -165,10 +174,28 @@
   .confetti i{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15;}}
 
-  @media (max-height:640px){
+  /* short screens (small phones, and any phone held sideways): claw back vertical space
+     so the choose bar and result card don't swallow the view */
+  @media (max-height:700px){
     .choose-q{font-size:1.15rem;margin-bottom:8px;}
-    .gate-panda{width:80px;}
-    .stalk-peek{height:56px;}
+    .gate-panda{width:74px;margin-bottom:6px;}
+    .stalk-peek{height:52px;margin:10px 0 4px;}
+    .gate-wrap h1{font-size:1.55rem;}
+    .gate-sub{font-size:.9rem;}
+    .gate-card{padding:14px;}
+    .gate-card input{padding:12px 14px;margin-bottom:9px;}
+  }
+  @media (max-height:520px){
+    .choosebar{padding:8px 12px calc(10px + env(safe-area-inset-bottom));}
+    .choose-q{font-size:1rem;margin-bottom:6px;}
+    .choose-q small{display:none;}
+    .choice{padding:8px 4px 6px;font-size:.92rem;}
+    .choice .swatch{height:22px;margin-bottom:4px;}
+    .res-card{padding:16px 16px;}
+    .res-emoji{font-size:3rem;}
+    .res-card h2{font-size:1.35rem;}
+    .res-body{padding:11px;margin:11px 0 4px;}
+    .count b{font-size:4rem;}
   }
   @media (prefers-reduced-motion:reduce){
     .stalk-peek i{animation:none;}
@@ -204,6 +231,7 @@
 
   <!-- ==================== 2. GAME ==================== -->
   <section class="screen" id="scr-game">
+   <div class="phone">
     <div class="stage" id="stage">
       <div class="track" id="track">
         <svg id="vine" preserveAspectRatio="xMidYMin meet" aria-hidden="true"></svg>
@@ -228,6 +256,7 @@
         <button class="choice" data-lane="2"><span class="swatch" style="background:#E8912D"></span>3</button>
       </div>
     </div>
+   </div>
   </section>
 
   <!-- ==================== 3. RESULT ==================== -->
